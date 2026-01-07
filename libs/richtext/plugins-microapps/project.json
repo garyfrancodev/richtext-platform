@@ -1,0 +1,28 @@
+{
+  "name": "plugins-microapps",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/richtext/plugins-microapps/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/richtext/plugins-microapps",
+        "main": "libs/richtext/plugins-microapps/src/index.ts",
+        "tsConfig": "libs/richtext/plugins-microapps/tsconfig.lib.json",
+        "assets": ["libs/richtext/plugins-microapps/*.md"],
+        "format": ["cjs"],
+        "generatePackageJson": true
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/richtext/plugins-microapps/jest.config.cts"
+      }
+    }
+  }
+}

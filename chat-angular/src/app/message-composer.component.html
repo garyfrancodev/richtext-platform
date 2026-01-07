@@ -1,0 +1,20 @@
+<div class="composer">
+  <div class="bubble bubble--composer">
+    <div
+      class="editor-host"
+      [richTextEditor]="editorCfg"
+      (rtReady)="onReady($event)"
+    ></div>
+  </div>
+
+  <button
+    type="button"
+    class="send-btn"
+    (click)="onSendClick($event)"
+    (touchstart)="onSendTouch($event)"
+    (pointerdown)="onSendPointerDown($event)"
+    aria-label="Enviar"
+  >
+    ➤
+  </button>
+</div>

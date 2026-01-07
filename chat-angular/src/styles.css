@@ -1,0 +1,421 @@
+/* You can add global styles to this file, and also import other style files */
+.rt-editor, .rt-viewer {
+  outline: none;
+  min-height: 22px;
+}
+
+.rt-editor p, .rt-viewer p {
+  margin: 0;
+}
+
+.rt-dogie {
+  display: inline-block;
+  margin-left: 4px;   /* para que se vea como mobile📱 */
+  font-size: 0.95em;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+/* ======= List item NodeView layout ======= */
+.rt-li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: start;
+  margin: 4px 0;
+}
+
+.rt-li-marker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.rt-marker-visual {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Flechas ocultas por defecto */
+.rt-marker-arrows {
+  display: none;
+  gap: 4px;
+}
+
+.rt-marker-arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 10px;
+  border: 2px solid #111;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Desktop: solo aparece en hover real */
+@media (hover: hover) and (pointer: fine) {
+  .rt-li-marker:hover .rt-marker-arrows {
+    display: inline-flex;
+  }
+}
+
+/* Estilos visuales por markerStyle (viene del ol, lo copiamos al li) */
+.rt-li[data-marker-style="classic"] .rt-marker-visual {
+  min-width: auto;
+  height: auto;
+  background: transparent;
+  border: none;
+}
+
+.rt-li[data-marker-style="bubble"] .rt-marker-visual {
+  border-radius: 999px;
+  background: rgba(255,255,255,.95);
+  border: 2px solid #111;
+}
+
+.rt-li[data-marker-style="chip"] .rt-marker-visual {
+  border-radius: 999px;
+  padding: 0 8px;
+  min-width: 30px;
+  background: #111;
+  color: #fff;
+}
+
+.rt-li[data-marker-style="outline"] .rt-marker-visual {
+  border-radius: 999px;
+  background: transparent;
+  border: 2px solid #111;
+}
+
+.rt-li[data-marker-style="emojiSpark"] .rt-marker-visual,
+.rt-li[data-marker-style="emojiFire"] .rt-marker-visual {
+  min-width: auto;
+  height: auto;
+  border: none;
+}
+
+/* SVG marker */
+.rt-li[data-marker-style="svgStar"] .rt-marker-visual {
+  min-width: auto;
+  height: auto;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rt-li[data-marker-style="svgStar"] svg {
+  fill: #111;
+}
+
+/* Content */
+.rt-li-content p { margin: 0; }
+
+/* ===== Header Template container ===== */
+.rt-header-template {
+  border-radius: 16px;
+  padding: 14px 14px 10px;
+  border: 2px solid #111;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+/* Título resaltado */
+.rt-header-title {
+  margin: 0 0 10px 0;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+
+  /* estilo “title” */
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+
+/* Que la lista dentro del template tenga aire */
+.rt-header-template ol {
+  margin: 0;
+}
+
+.rt-header-template {
+  border-radius: 16px;
+  padding: 14px 14px 10px;
+  border: 2px solid #111;
+  overflow: hidden;
+}
+
+.rt-header-title {
+  margin: 0 0 10px 0;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+
+  color: #ff8a00;               /* ✅ naranja */
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+
+/* ✅ caret visible en título y dentro del template */
+.rt-header-template,
+.rt-header-template * {
+  caret-color: #ffffff; /* o #111 si prefieres */
+}
+
+/* el título es naranja pero el caret blanco se ve sobre el fondo */
+.rt-header-title {
+  caret-color: #ffffff;
+}
+
+/* selection visible */
+.rt-header-template ::selection {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.rt-header-template, .rt-header-title { caret-color: #111; }
+
+/* ===== chip ===== */
+.rt-microapp-trigger-btn { display:inline-block; }
+.rt-chip{
+  border:2px solid #111; border-radius:999px;
+  padding:2px 10px; background:#fff;
+  font-weight:800; cursor:pointer;
+}
+
+/* ===== task container ===== */
+.rt-task-ui{
+  border:2px solid #f3d27a;
+  border-radius:18px;
+  padding:12px;
+  background:rgba(255,255,255,.95);
+  position:relative;
+  overflow:visible;
+}
+.rt-task-ui__header{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.rt-task-ui__assignee{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 10px; border-radius:999px;
+  border:2px solid #e5e7eb; background:#fff; cursor:pointer;
+}
+.rt-task-ui__avatar{ width:22px; height:22px; border-radius:999px; border:2px solid #111; }
+.rt-task-ui__assignee-name{ font-weight:800; font-size:14px; }
+.rt-task-ui__status{
+  padding:6px 12px; border-radius:999px;
+  border:2px solid #e5e7eb; background:#fff; font-weight:800; cursor:pointer;
+}
+.rt-task-ui__dots,.rt-task-ui__close{
+  width:34px; height:34px; border-radius:999px;
+  border:2px solid transparent; background:transparent;
+  cursor:pointer; font-size:22px; line-height:1;
+}
+.rt-task-ui__dots{ margin-left:auto; }
+.rt-task-ui__content p{ margin:0; }
+
+/* ===== task dropdown portal ===== */
+.rt-task-pop{
+  position:fixed; z-index:999999;
+  border-radius:14px; border:2px solid #e5e7eb;
+  background:#fff; box-shadow:0 12px 30px rgba(0,0,0,.15);
+  padding:6px;
+}
+.rt-task-pop__list{ display:flex; flex-direction:column; gap:4px; }
+.rt-task-pop__item{
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px; border-radius:12px;
+  border:0; background:#fff; cursor:pointer;
+  text-align:left; font-weight:800;
+}
+.rt-task-pop__item:hover{ background:rgba(0,0,0,.06); }
+.rt-task-pop__avatar{ width:26px; height:26px; border-radius:999px; border:2px solid #111; }
+
+/* ===== poll ===== */
+.rt-poll-ui{
+  border-radius:16px; overflow:hidden;
+  border:2px solid #2b5cff;
+  background:linear-gradient(180deg, rgba(120,110,210,.95), rgba(80,70,170,.95));
+}
+.rt-poll-ui__header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 12px 8px; color:#fff;
+}
+.rt-poll-ui__title{ font-weight:900; font-size:18px; }
+.rt-poll-ui__header-right{ display:flex; align-items:center; gap:10px; }
+.rt-poll-ui__dots,.rt-poll-ui__close{
+  width:34px; height:34px; border-radius:999px;
+  border:2px solid transparent; background:rgba(255,255,255,.15);
+  color:#fff; cursor:pointer; font-size:20px; line-height:1;
+}
+.rt-poll-ui__body{ padding:12px; }
+.rt-poll-ui__question{
+  background:rgba(255,255,255,.92);
+  border-radius:14px 14px 0 0;
+  padding:10px 12px;
+}
+.rt-poll-ui__question-edit p{ margin:0; }
+.rt-poll-ui__options{
+  background:rgba(255,255,255,.92);
+  border-radius:0 0 14px 14px;
+  padding:10px 12px 12px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.rt-poll-ui__opt{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:12px;
+  border:0; background:#fff; cursor:pointer;
+  font-weight:900; text-align:left;
+}
+.rt-poll-ui__opt-icon{
+  width:30px; height:30px; border-radius:999px;
+  display:inline-grid; place-items:center;
+  border:2px solid #111; background:#fff;
+}
+
+
+/* highlight morado del rango */
+.rt-ic-highlight {
+  background: rgba(128, 90, 213, 0.20);
+  border-bottom: 2px solid rgba(128, 90, 213, 0.75);
+  border-radius: 6px;
+}
+
+/* popup */
+.rt-ic-popup {
+  margin-top: 8px;
+  width: 260px;
+  background: #fff;
+  border: 2px solid rgba(128, 90, 213, 0.55);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+.rt-ic-input {
+  width: 100%;
+  min-height: 64px;
+  resize: none;
+  border: 2px solid rgba(128, 90, 213, 0.25);
+  border-radius: 12px;
+  padding: 8px 10px;
+  outline: none;
+  font-weight: 700;
+}
+
+.rt-ic-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.rt-ic-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 2px solid #111;
+  background: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.rt-ic-ok { border-color: #16a34a; }
+.rt-ic-cancel { border-color: #ef4444; }
+
+/* popup composer */
+.rt-ic-popup{
+  margin-top: 8px;
+  width: 320px;
+  background: #fff;
+  border: 2px solid rgba(128, 90, 213, 0.55);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+.rt-ic-input{
+  width: 100%;
+  min-height: 90px;
+  resize: none;
+  border: 2px solid rgba(128, 90, 213, 0.25);
+  border-radius: 14px;
+  padding: 10px 12px;
+  outline: none;
+  font-weight: 800;
+}
+.rt-ic-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:10px;
+}
+.rt-ic-btn{
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  border:2px solid #111;
+  background:#fff;
+  font-weight:900;
+  cursor:pointer;
+  font-size:18px;
+}
+.rt-ic-ok{ border-color:#16a34a; }
+.rt-ic-cancel{ border-color:#ef4444; }
+
+/* thread debajo del bloque */
+.rt-ic-thread{
+  margin-top: 8px;
+  margin-left: 16px;
+  padding-left: 12px;
+  border-left: 4px solid rgba(128, 90, 213, 0.60);
+  display: grid;
+  gap: 10px;
+
+  /* ✅ numeración automática */
+  counter-reset: ic;
+}
+
+/* item */
+.rt-ic-item__row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.rt-ic-item__num::before{
+  counter-increment: ic;
+  content: counter(ic) ".";
+  font-weight: 900;
+  color: rgba(128, 90, 213, 0.95);
+  min-width: 18px;
+  display:inline-block;
+}
+
+.rt-ic-item__avatar{
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid #111;
+  background: #fff;
+}
+
+.rt-ic-item__bubble{
+  display:inline-block;
+  max-width: 360px;
+  background: rgba(128, 90, 213, 0.18);
+  border: 1px solid rgba(128, 90, 213, 0.55);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-weight: 900;
+}
+
+
+
+
+
+
+

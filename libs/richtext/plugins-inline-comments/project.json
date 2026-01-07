@@ -1,0 +1,28 @@
+{
+  "name": "plugins-inline-comments",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/richtext/plugins-inline-comments/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/richtext/plugins-inline-comments",
+        "main": "libs/richtext/plugins-inline-comments/src/index.ts",
+        "tsConfig": "libs/richtext/plugins-inline-comments/tsconfig.lib.json",
+        "assets": ["libs/richtext/plugins-inline-comments/*.md"],
+        "format": ["cjs"],
+        "generatePackageJson": true
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/richtext/plugins-inline-comments/jest.config.cts"
+      }
+    }
+  }
+}

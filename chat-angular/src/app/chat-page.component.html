@@ -1,0 +1,18 @@
+<div class="phone">
+  <div class="messages">
+    <app-message-item
+      *ngFor="let m of store.messages()"
+      [message]="m"
+      [isEditing]="editingId() === m.id"
+      (edit)="startEdit($event)"
+      (cancel)="cancelEdit()"
+      (save)="saveEdit($event)"
+      (react)="onReact($event)"
+      (more)="onMore($event)"
+    />
+  </div>
+
+  <div class="composer-bar">
+    <app-message-composer (send)="onSend($event)"></app-message-composer>
+  </div>
+</div>

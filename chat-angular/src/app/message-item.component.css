@@ -1,0 +1,87 @@
+.bubble {
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 2px solid #111;
+  box-sizing: border-box;
+}
+
+.bubble--msg {
+  background: #ffeaa0; /* amarillo del mock */
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.icon {
+  width: 32px;
+  height: 28px;
+  border-radius: 10px;
+  border: 2px solid #111;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.bubble-content {
+  width: 100%;
+}
+
+.bubble-wrap {
+  position: relative;
+}
+
+.bubble-toolbar {
+  position: absolute;
+  right: 10px;
+  top: -18px;
+
+  display: none;
+  align-items: center;
+  gap: 6px;
+
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #111;
+  border-radius: 999px;
+  padding: 4px 6px;
+
+  box-shadow: 0 10px 24px rgba(0,0,0,.14);
+}
+
+.bubble-toolbar.is-visible {
+  display: inline-flex;
+}
+
+.tb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid #111;
+  background: #fff;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.sep {
+  width: 1px;
+  height: 18px;
+  background: #111;
+  opacity: 0.35;
+  margin: 0 2px;
+}
+
+/* Reacciones abajo dentro de la burbuja (opcional) */
+.reactions {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}

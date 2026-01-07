@@ -1,0 +1,28 @@
+{
+  "name": "plugins-dogies",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/richtext/plugins-dogies/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/richtext/plugins-dogies",
+        "main": "libs/richtext/plugins-dogies/src/index.ts",
+        "tsConfig": "libs/richtext/plugins-dogies/tsconfig.lib.json",
+        "assets": ["libs/richtext/plugins-dogies/*.md"],
+        "format": ["cjs"],
+        "generatePackageJson": true
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/richtext/plugins-dogies/jest.config.cts"
+      }
+    }
+  }
+}

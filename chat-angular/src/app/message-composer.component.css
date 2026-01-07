@@ -1,0 +1,43 @@
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  position: relative;
+}
+
+.bubble {
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+
+.bubble--composer {
+  background: #ffffff;
+  flex: 1;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.editor-host {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.send-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 2px solid #111;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+
+  position: relative;
+  z-index: 9999;              /* ✅ por encima del editor */
+  pointer-events: auto;
+  touch-action: manipulation;  /* ✅ reduce gestos raros */
+}

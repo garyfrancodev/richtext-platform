@@ -1,0 +1,39 @@
+<div class="bubble-wrap"
+     (mouseenter)="onMouseEnter()"
+     (mouseleave)="onMouseLeave()"
+     (pointerdown)="onPointerDown($event)"
+     (pointerup)="onPointerUp()"
+     (pointercancel)="onPointerUp()">
+
+  <!-- Hover / long-press toolbar -->
+  <div class="bubble-toolbar" [class.is-visible]="toolbarVisible && !isEditing">
+    <button class="tb" (click)="doReact('like')" aria-label="Bien">👍</button>
+    <button class="tb" (click)="doReact('love')" aria-label="Corazón">❤️</button>
+    <button class="tb" (click)="doReact('wow')" aria-label="Sorpresa">😮</button>
+    <button class="tb" (click)="doReact('laugh')" aria-label="Risa">😂</button>
+
+    <span class="sep"></span>
+
+    <button class="tb" (click)="onEditClick()" aria-label="Editar">✎</button>
+    <button class="tb" (click)="doMore()" aria-label="Más opciones">⋯</button>
+  </div>
+
+  <!-- Burbuja -->
+  <div class="bubble bubble--msg">
+    <div class="topbar" *ngIf="isEditing">
+      <button class="icon" (click)="onCancel()" aria-label="Cancelar">✕</button>
+      <button class="icon" (click)="onSave()" aria-label="Guardar">✓</button>
+    </div>
+
+    <div *ngIf="!isEditing" [richTextEditor]="viewerCfg"></div>
+    <div *ngIf="isEditing" [richTextEditor]="editCfg" (rtReady)="onEditReady($event)"></div>
+
+    <!-- Footer reacciones (opcional) -->
+    <div class="reactions" *ngIf="message.reactions as r">
+      <span *ngIf="r.like">👍 {{ r.like }}</span>
+      <span *ngIf="r.love">❤️ {{ r.love }}</span>
+      <span *ngIf="r.wow">😮 {{ r.wow }}</span>
+      <span *ngIf="r.laugh">😂 {{ r.laugh }}</span>
+    </div>
+  </div>
+</div>

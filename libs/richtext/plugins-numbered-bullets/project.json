@@ -1,0 +1,28 @@
+{
+  "name": "plugins-numbered-bullets",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/richtext/plugins-numbered-bullets/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/esbuild:esbuild",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/richtext/plugins-numbered-bullets",
+        "main": "libs/richtext/plugins-numbered-bullets/src/index.ts",
+        "tsConfig": "libs/richtext/plugins-numbered-bullets/tsconfig.lib.json",
+        "assets": ["libs/richtext/plugins-numbered-bullets/*.md"],
+        "format": ["cjs"],
+        "generatePackageJson": true
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/richtext/plugins-numbered-bullets/jest.config.cts"
+      }
+    }
+  }
+}

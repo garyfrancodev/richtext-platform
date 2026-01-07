@@ -14,7 +14,29 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@richtext/plugin-sdk": ["libs/richtext/plugin-sdk/src/index.ts"],
+      "@richtext/core": ["libs/richtext/core/src/index.ts"],
+      "@richtext/template-service": [
+        "libs/richtext/template-service/src/index.ts"
+      ],
+      "@richtext/adapter-angular": [
+        "libs/richtext/adapter-angular/src/index.ts"
+      ],
+      "@richtext/plugins-dogies": ["libs/richtext/plugins-dogies/src/index.ts"],
+      "@richtext/plugins-numbered-bullets": [
+        "libs/richtext/plugins-numbered-bullets/src/index.ts"
+      ],
+      "@richtext/plugins-inline-comments": [
+        "libs/richtext/plugins-inline-comments/src/index.ts"
+      ],
+      "@richtext/plugins-header-template": [
+        "libs/richtext/plugins-header-template/src/index.ts"
+      ],
+      "@richtext/plugins-microapps": [
+        "libs/richtext/plugins-microapps/src/index.ts"
+      ]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }
